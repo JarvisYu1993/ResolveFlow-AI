@@ -18,3 +18,7 @@
 使用者以「ok」確認上一輪提出的 Phase 1 範圍。已建立獨立 Git 儲存庫、Nuxt 外框、嚴格型別、狀態與 Mock 骨架、三個入口和基礎測試。Phase 0 提案中的查單順序與人工審核規則留至 Phase 2 實作。
 
 環境無法存取 registry，改用本機 pnpm 快取，調整相依版本並配對 devframe 同版 peer。首次 lint 找出首頁多根節點，修正後全檢通過。開埠失敗改驗證程序內 SSR。實際命令、限制及結果見 README。尚未執行跨 Agent 整合。
+
+## T-101 續作 · 桌面版銜接
+
+使用者要求「將流程整合至桌面的 ResolveFlow-AI 專案，並繼續 Phase 1」。比對桌面原有 31 檔與 0e213dc 一致。桌面副本原有 12 項測試和 vue-tsc app 檢查通過，lint 因無權寫入 .nuxt 的 ESLint 型別而停止。可寫副本新增 pnpm check、SSR 檢查與四項合約測試，全檢通過。桌面實際套用與開埠驗證待辦，未進入 Phase 2。

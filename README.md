@@ -14,10 +14,7 @@ pnpm dev
 開啟終端顯示的本機網址。預期先載入案件，再顯示空清單與未選取案件。Ctrl+C 停止。安裝時 postinstall 會產生 Nuxt 型別及 ESLint 配置。沒有網路時需備妥完整 pnpm 快取，安裝加上 --offline。
 
 ```sh
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+pnpm check
 ```
 
 ## 架構與邊界
@@ -30,7 +27,7 @@ pnpm build
 
 ## 2026-12-17 驗證
 
-macOS、Node 24.24.0、pnpm 10.23.0。乾淨目錄離線 frozen 安裝、lint、typecheck、12 項 Vitest 及預設 build 通過。pnpm 略過 esbuild 和 vue-demi 的依賴安裝腳本，建置有 css.devSourcemap 棄用警告。首次 lint 發現首頁有多個根節點，已修正並重跑。
+macOS、Node 24.24.0、pnpm 10.23.0。乾淨目錄離線 frozen 安裝、lint、typecheck、初版 12 項 Vitest 及預設 build 通過。pnpm 略過 esbuild 和 vue-demi 的依賴安裝腳本，建置有 css.devSourcemap 棄用警告。首次 lint 發現首頁有多個根節點，已修正並重跑。
 
 受限環境無法綁定 127.0.0.1（EPERM），pnpm dev 未成功。以以下方式在同一程序驗證 SSR，回應為 200，五項文字皆存在。這不涵蓋瀏覽器水合、互動及實際裝置。執行後可再用 pnpm build 還原預設輸出。
 
@@ -49,4 +46,12 @@ JS
 
 ## 交接
 
-請先讀 [AGENTS.md](AGENTS.md) 和 [任務表](docs/TASKS.md)。本機 chore/foundation 分支的第一筆提交為候選基準，可用 git rev-parse HEAD 取得 SHA。ZIP 僅含原始碼及文件，不含 Git 紀錄、依賴或建置輸出。待使用者明確同意 Phase 2 後才可啟動分工。
+請先讀 [AGENTS.md](AGENTS.md) 和 [任務表](docs/TASKS.md)。本機 chore/foundation 分支的最新驗收提交為候選基準，可用 git rev-parse HEAD 取得 SHA。桌面整合包內的 Git bundle 含初版及更新版的提交紀錄。待使用者明確同意 Phase 2 後才可啟動分工。
+
+## Phase 1 桌面整合
+
+初版 0e213dc 的 31 個追蹤檔和桌面副本一致。只將專案根目錄當 Git 工作區，先以 `git rev-parse --show-toplevel` 核對。請勿使用家目錄的儲存庫。保留既有 .idea 及 .junie 目錄並排除追蹤。
+
+`pnpm check` 依序執行 lint、typecheck、test、test:ssr 和 build，任一步失敗就停止。test:ssr 使用 node-listener 在同一程序檢查 HTTP 200 和五項首頁文字，最後再建置預設版本。這個流程會更新 .nuxt 與 .output。新版在可寫副本已通過全部 16 項測試與上述檢查。
+
+本機開發驗收另用 `pnpm dev --host 127.0.0.1`，確認瀏覽器顯示案件工作台，並且載入後顯示「目前沒有案件」。此驗收尚未在受限工作區完成。

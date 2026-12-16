@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "build": "nuxt build"
+    "build": "nuxt build",
+    "test:ssr": "NITRO_PRESET=node-listener nuxt build && node tests/integration/ssr.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ssr && pnpm build"
   },
   "dependencies": {
     "@nuxt/ui": "4.13.2",

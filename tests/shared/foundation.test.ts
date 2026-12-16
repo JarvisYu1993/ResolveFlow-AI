@@ -75,3 +75,33 @@ describe('foundation', () => {
     expect(await api.listTickets()).toEqual({ ok: true, data: [] })
   })
 })
+
+describe('Phase 1 public API boundaries', () => {
+  it('only allows the four documented transitions', () => {
+    const states = ['pending', 'drafted', 'needs_review', 'resolved']
+    const allowed = ['pending/drafted', 'pending/needs_review', 'drafted/resolved', 'needs_review/resolved']
+    for (const from of states) {
+      for (const to of states) {
+        expect(transitionSchema.safeParse([from, to]).success).toBe(allowed.includes(`${from}/${to}`))
+      }
+    }
+  })
+  it('does not share mutable order snapshots across callers', async () => {
+    const api = createMockGateway({ delayMs: 0 })
+    const first = await api.getOrder('DEMO-001')
+    if (!first.ok) throw new Error(first.error.message)
+    first.data.status = 'cancelled'
+    expect(await api.getOrder('DEMO-001')).toMatchObject({ data: { status: 'shipped' } })
+  })
+  it('rejects duplicate citations and unapproved fields', () => {
+    expect(ticketSchema.safeParse({
+      ...ticket, draft: { ...draft, sourcePolicyIds: ['P-SHIP', 'P-SHIP'] },
+    }).success).toBe(false)
+    expect(createSchema.safeParse({ orderId: base.orderId, question: base.question, extra: true }).success).toBe(false)
+  })
+  it('rejects completion before creation', () => {
+    expect(ticketSchema.safeParse({
+      ...ticket, status: 'resolved', resolution: '已核對', resolvedAt: '2026-11-30T23:59:59Z',
+    }).success).toBe(false)
+  })
+})
