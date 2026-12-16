@@ -1,0 +1,11 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+.pnpm-store/
+dist/
+coverage/
+.env*
+!.env.example
+*.log
+.DS_Store
