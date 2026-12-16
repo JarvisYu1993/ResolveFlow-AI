@@ -65,13 +65,13 @@ describe('foundation', () => {
     expect(await api.getOrder(base.orderId)).toMatchObject({ error: { code: 'NOT_FOUND' } })
     expect((await make().listTickets()).ok).toBe(false)
   })
-  it('does not silently accept Phase 2 writes', async () => {
+  it('rejects malformed writes and missing tickets', async () => {
     const api = createMockGateway({ delayMs: 0 })
     const results = await Promise.all([
-      api.createTicket({ orderId: base.orderId, question: base.question }),
+      api.createTicket({ orderId: base.orderId, question: ' ' }),
       api.suggestReply(base.id), api.resolveTicket(base.id, '確認'),
     ])
-    for (const result of results) expect(result).toMatchObject({ ok: false, error: { code: 'CONFLICT' } })
+    expect(results.map(r => !r.ok && r.error.code)).toEqual(['VALIDATION', 'NOT_FOUND', 'NOT_FOUND'])
     expect(await api.listTickets()).toEqual({ ok: true, data: [] })
   })
 })
