@@ -22,3 +22,13 @@
 ## T-101 續作 · 桌面版銜接
 
 使用者要求「將流程整合至桌面的 ResolveFlow-AI 專案，並繼續 Phase 1」。比對桌面原有 31 檔與 0e213dc 一致。桌面副本原有 12 項測試和 vue-tsc app 檢查通過，lint 因無權寫入 .nuxt 的 ESLint 型別而停止。可寫副本新增 pnpm check、SSR 檢查與四項合約測試，全檢通過。桌面實際套用與開埠驗證待辦，未進入 Phase 2。
+
+## 2026-12-17 · T-200 至 T-204
+
+使用者指示「繼續 phase 2」。桌面主分支已有初始提交 6734bd9，先比對差異。從 56cffc0 啟動三個獨立工作樹。由 Codex 代理分別交付 [案件](handoffs/tickets.md)、[建議](handoffs/replies.md)和[審核](handoffs/review.md)，未使用 Claude Code。主協調者交付 9cab31b，按順序合併 ee6783c、932d2e8、12dff4a。保留桌面 Git 歷史與既有 IDE 檔案。整合分支在可寫副本內，桌面原資料夾為唯讀。
+
+保留原有五方法與 props/events。用單一 Pinia 快照及依案件分開的 UI 編輯緩存，避免延遲回傳切換目前案件。移除 Phase 1 的禁止寫入佔位條件，改驗證不合法寫入、重複完成及跨案隔離。回覆只根據固定店規與訂單狀態比對。未加入真實模型、外部平台或新執行依賴。
+
+pnpm check 覆蓋 lint、型別、Vitest、SSR 和 build。額外以臨時 happy-dom 環境編譯實際頁面與三個 Vue 模組，圖示、徽章和空狀態用替身。實測查無訂單後修正、建案、建議失敗重試、切案保留編輯、完成失敗重試與人工結案均通過。此為模擬 DOM，沒有真實瀏覽器視覺證據。Chrome 啟動受限，未做 Phase 3 資安及裝置驗收。
+
+最終 pnpm check 通過，含 6 個 Vitest 檔案共 47 項測試、SSR HTTP 200 及五項文字。實際裝置與安全測試尚未執行。

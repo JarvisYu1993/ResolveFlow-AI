@@ -1,57 +1,43 @@
-# ResolveFlow AI · Frontend Foundation
+# ResolveFlow AI · Phase 2
 
-Phase 1 提供繁中工作台外框、空清單、共用合約與測試。沒有正式後端、資料庫、AI、支付或對外傳訊。只使用虛構資料，重整後清空。尚未開放建案、產生建議或人工結案。
+繁體中文電商售後案件工作台。所有資料均為虛構，規則式建議只在本機產生。沒有後端、真實 AI、付款、退款或自動傳訊。每次重新整理都會清空案件、編輯紀錄和錯誤模式的計數。
 
-## 本機啟動
+## 啟動
 
-使用 Node 24（已測 24.24.0）及 pnpm 10.23.0。在解壓後含 package.json 的專案根目錄執行以下命令。若使用 nvm，先切換至已安裝的 Node 24。無需 API key 或 .env。
+已測環境為 Node 24.24.0、pnpm 10.23.0。若使用 nvm，先切換到 Node 24。無需憑證或 .env。在含 package.json 的專案根目錄執行：
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm dev --host 127.0.0.1
 ```
 
-開啟終端顯示的本機網址。預期先載入案件，再顯示空清單與未選取案件。Ctrl+C 停止。安裝時 postinstall 會產生 Nuxt 型別及 ESLint 配置。沒有網路時需備妥完整 pnpm 快取，安裝加上 --offline。
+開啟終端顯示的網址。測試使用 pnpm check，依序跑 lint、typecheck、test、test:ssr 和 build。test:ssr 使用 node-listener 在同一程序檢查首頁 200 與五項文字，最後以預設設定重新建置。pnpm.overrides 保留 Phase 1 離線安裝所需的三個版本鎖定。
 
-```sh
-pnpm check
-```
+## 兩分鐘操作
 
-## 架構與邊界
+1. 點「物流」帶入 DEMO-001 和「我的包裹在哪」，再按「查詢訂單並建立案件」。查單結果應為已出貨。
+2. 點「產生建議」。核對 P-SHIP 的內文及草稿，修改最終回覆。切換案件再切回可保留編輯，必須重新確認。
+3. 勾選「已核對內容」後按「確認完成」。查看唯讀紀錄和台北時間。只寫入記憶體，不發訊息。
+4. 分別試用「取消」與「退貨」核對 P-CANCEL、P-RETURN。將問題改成「我想補開發票」可走人工撰寫。輸入 DEMO-999 會顯示查無訂單，修正後才建案。
 
-- app/pages/index.vue 管理清單讀取與版面組合。app/features 下的三個入口已定義 props 及事件。app/stores/tickets.ts 只保存案件快照與選取 ID。
-- shared/contracts/index.ts 定義 Zod schema、Result、TicketGateway 和入口型別。app/plugins/gateway.ts 依應用實例注入，app/services/gateway.ts 是日後換 HTTP adapter 的位置。多一層轉換可讓元件和測試不依賴資料來源。
-- app/mocks 內含 DEMO-001 到 DEMO-003 及三條虛構店規。此版 listTickets 回空清單，getOrder 提供固定資料查詢，僅供合約測試。其餘三個方法暫回 CONFLICT，Phase 2 才加入實際模擬行為。沒有查單操作介面。
-- 測試可建立 createMockGateway 實例，透過 delayMs 調整延遲，modes 按方法設定 normal、404 或 503-once。參考 tests/shared/foundation.test.ts。此版測試只涵蓋合約、資料和隔離，不能代替完整流程。
-- 為使用現有離線快取，pnpm.overrides 鎖定 ansis 4.5.0、devframe 和 @devframes/agentic 1.4.0。升級前需一併檢查相依版本及重新測試。
+## 可重現異常
 
-## 2026-12-17 驗證
+在工作台首頁網址末尾加上以下查詢參數後重新載入，每次只用一種。每次載入都從空清單開始。
 
-macOS、Node 24.24.0、pnpm 10.23.0。乾淨目錄離線 frozen 安裝、lint、typecheck、初版 12 項 Vitest 及預設 build 通過。pnpm 略過 esbuild 和 vue-demi 的依賴安裝腳本，建置有 css.devSourcemap 棄用警告。首次 lint 發現首頁有多個根節點，已修正並重跑。
+| 參數 | 操作 | 預期 |
+|---|---|---|
+| ?demo=list | 開啟首頁 | 初次清單 503，重新載入按鈕可恢復 |
+| ?demo=create | 建案 | 第一次失敗，保留表單，重試後只建立一筆 |
+| ?demo=order | 已建立後查單 | 明細初次失敗，可獨立重查 |
+| ?demo=reply | 點產生建議 | 第一次失敗，重試顯示政策 |
+| ?demo=resolve | 編輯後確認 | 初次失敗保留文字，重試後完成 |
+| ?demo=missing-policy | 物流範例 | 缺少政策，需人工撰寫 |
+| ?demo=slow | 切換兩個案件 | 每個請求延遲 1.6 秒，結果只更新原案 |
 
-受限環境無法綁定 127.0.0.1（EPERM），pnpm dev 未成功。以以下方式在同一程序驗證 SSR，回應為 200，五項文字皆存在。這不涵蓋瀏覽器水合、互動及實際裝置。執行後可再用 pnpm build 還原預設輸出。
+## 架構與交接
 
-```sh
-NITRO_PRESET=node-listener pnpm build
-node --input-type=module <<'JS'
-import './.output/server/index.mjs'
-const res = await globalThis.$fetch.raw('/', { responseType: 'text' })
-if (res.status !== 200) throw Error(String(res.status))
-for (const text of ['案件工作台', '客服案件', '尚未選取案件', '正在載入案件', '基礎版預覽']) {
-  if (!res._data.includes(text)) throw Error(text)
-}
-console.log('SSR OK')
-JS
-```
+app/pages/index.vue 組合功能模組並管理選案；Pinia 保存案件快照，拒絕已完成案件倒退。編輯、確認與請求狀態在功能模組依案件隔離。shared/contracts 定義 Zod schema、Result 和五個非同步方法。app/services/gateway.ts 是替換 HTTP adapter 的位置。Mock 服務每次請求在延遲後同步檢查狀態及寫入，只適用於單一瀏覽器實例。正式版本需由伺服器處理授權、併發及資料隔離。
 
-## 交接
+[協作規範](AGENTS.md) · [任務與驗收](docs/TASKS.md) · [合約](docs/CONTRACTS.md) · [協作紀錄](docs/AI-LOG.md)
 
-請先讀 [AGENTS.md](AGENTS.md) 和 [任務表](docs/TASKS.md)。本機 chore/foundation 分支的最新驗收提交為候選基準，可用 git rev-parse HEAD 取得 SHA。桌面整合包內的 Git bundle 含初版及更新版的提交紀錄。待使用者明確同意 Phase 2 後才可啟動分工。
-
-## Phase 1 桌面整合
-
-初版 0e213dc 的 31 個追蹤檔和桌面副本一致。只將專案根目錄當 Git 工作區，先以 `git rev-parse --show-toplevel` 核對。請勿使用家目錄的儲存庫。保留既有 .idea 及 .junie 目錄並排除追蹤。
-
-`pnpm check` 依序執行 lint、typecheck、test、test:ssr 和 build，任一步失敗就停止。test:ssr 使用 node-listener 在同一程序檢查 HTTP 200 和五項首頁文字，最後再建置預設版本。這個流程會更新 .nuxt 與 .output。新版在可寫副本已通過全部 16 項測試與上述檢查。
-
-本機開發驗收另用 `pnpm dev --host 127.0.0.1`，確認瀏覽器顯示案件工作台，並且載入後顯示「目前沒有案件」。此驗收尚未在受限工作區完成。
+Phase 2 尚待使用者確認。Chrome 本機開啟、真實瀏覽器水合、1440px／390px 鍵盤與版面、完整資安驗收仍待驗證。建置出現 css.devSourcemap 棄用警告。

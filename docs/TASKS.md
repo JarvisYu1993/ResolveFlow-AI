@@ -1,6 +1,6 @@
 # 分工、驗收與放行條件
 
-2026-12-17 · T-001 已核准，T-101 在 chore/foundation 待審。已執行的檢查見 README。其餘分支與測試為規劃，尚未啟動其他 Agent。時間盒 20／35／70／55／30 分鐘，共 210 分鐘，不含等待確認。
+2026-12-17 · Phase 2 已取得執行許可。功能分支從 56cffc0 建立，整合分支保留桌面 main 6734bd9 的歷史。三個模組均由 Codex 分開執行，原定 Claude Code 角色由 Codex 代行。
 
 ## 寫入權限
 
@@ -9,12 +9,12 @@
 | ID | Owner | Branch（預定） | 可寫入範圍 | 依賴 | 工作與驗收 | 狀態 |
 |---|---|---|---|---|---|---|
 | T-001 | 主協調者 | docs/phase-0 | 文件組 | 原始需求 | 七檔、引用、合約、權限檢查 | 已核准 |
-| T-101 | 主協調者 | chore/foundation | 共用、根配置、README.md、三模組各自入口 stub | T-001 核准 | 核對 Node 與 pnpm，建 Nuxt shell、Zod、Mock 骨架與測試，啟動及全檢 | 待確認，開埠受限 |
-| T-200 | 主協調者 | feat/gateway | 共用，凍結介面唯讀 | T-101 核准及 SHA | 固定資料、規則、狀態和錯誤，測 AC01–AC08 | 未開始 |
-| T-201 | A · Codex | feat/tickets | app/features/tickets/**、tests/tickets/**、docs/handoffs/tickets.md | T-101 核准及 SHA | F1，AC01–AC03、AC05、AC08，pnpm exec vitest run tests/tickets | 未開始 |
-| T-202 | B · Claude Code | feat/replies | app/features/replies/**、tests/replies/**、docs/handoffs/replies.md | T-101 核准及 SHA | F2，AC01、AC03、AC04、AC07，pnpm exec vitest run tests/replies | 未開始 |
-| T-203 | C · 其他 Agent 或主協調者另開工作區 | feat/review | app/features/review/**、tests/review/**、docs/handoffs/review.md | T-101 核准及 SHA | F3，AC01、AC03–AC06、AC08，pnpm exec vitest run tests/review | 未開始 |
-| T-204 | 主協調者 | integration/mvp | 共用及合併已審分支 | T-200、T-201、T-202、T-203 | 審差異，串接事件，AC01–AC08 及全檢 | 未開始 |
+| T-101 | 主協調者 | chore/foundation | 共用、根配置、README.md、三模組各自入口 stub | T-001 核准 | 核對 Node 與 pnpm，建 Nuxt shell、Zod、Mock 骨架與測試，啟動及全檢 | 已核准，開埠受限 |
+| T-200 | 主協調者 | feat/gateway | 共用，凍結介面唯讀 | T-101 核准及 SHA | 固定資料、規則、狀態和錯誤，測 AC01–AC08 | 已整合 |
+| T-201 | A · Codex | feat/tickets | app/features/tickets/**、tests/tickets/**、docs/handoffs/tickets.md | T-101 核准及 SHA | F1，AC01–AC03、AC05、AC08，pnpm exec vitest run tests/tickets | 已整合 |
+| T-202 | B · Codex 代行 | feat/replies | app/features/replies/**、tests/replies/**、docs/handoffs/replies.md | T-101 核准及 SHA | F2，AC01、AC03、AC04、AC07，pnpm exec vitest run tests/replies | 已整合 |
+| T-203 | C · Codex | feat/review | app/features/review/**、tests/review/**、docs/handoffs/review.md | T-101 核准及 SHA | F3，AC01、AC03–AC06、AC08，pnpm exec vitest run tests/review | 已整合 |
+| T-204 | 主協調者 | integration/mvp | 共用及合併已審分支 | T-200、T-201、T-202、T-203 | 審差異，串接事件，AC01–AC08 及全檢 | 待確認 |
 | T-301 | 主協調者兼 QA | qa/mvp | tests/integration/**、docs/QA.md、docs/SECURITY.md | T-204 核准 | AC01–AC10、全檢及安全證據 | 未開始 |
 | T-401 | 主協調者 | docs/interview | 文件組、README.md、docs/DEMO.md | T-301 核准 | 依實測核對提案、程式與 README、AI 與資安紀錄、3–5 分鐘示範稿 | 未開始 |
 

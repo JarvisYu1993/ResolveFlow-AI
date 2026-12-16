@@ -1,6 +1,6 @@
 # ResolveFlow AI 共用開發規範
 
-Phase 0 已核准。Phase 1 已建立候選基準，待使用者確認。尚未通過本機開埠啟動驗證。禁止自行進入 Phase 2。每階段完成後停止，不可連續執行。主協調者維護此狀態。
+Phase 2 已整合至 integration/mvp，等待使用者確認。未授權 Phase 3，不得自行進行下一階段。各階段均須停下回報。
 
 1. 先讀本檔、[產品](docs/PRODUCT.md)、[合約](docs/CONTRACTS.md)、[任務](docs/TASKS.md)、[安全](docs/SECURITY.md)及 [AI 紀錄](docs/AI-LOG.md)。以使用者最新指示和 ResolveFlow-AI-Development-Prompts.md 為需求依據。遇矛盾先回報。
 2. 只執行已核准階段內指派的任務。核對任務 ID、owner、基準提交、分支和可寫路徑，未列入皆唯讀。不得跨模組修改、順手格式化全庫、刪除測試或更改依賴。只由主協調者維護共享檔案。
