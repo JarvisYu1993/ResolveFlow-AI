@@ -41,3 +41,5 @@ app/pages/index.vue 組合功能模組並管理選案；Pinia 保存案件快照
 [協作規範](AGENTS.md) · [任務與驗收](docs/TASKS.md) · [合約](docs/CONTRACTS.md) · [協作紀錄](docs/AI-LOG.md)
 
 Phase 2 已確認（2583408）。Chrome 本機開啟、真實瀏覽器水合、1440px／390px 鍵盤與版面、完整資安驗收仍待驗證。建置出現 css.devSourcemap 棄用警告。
+
+各階段驗證請見 [階段驗證紀錄](docs/PHASE-VERIFICATION.md)。

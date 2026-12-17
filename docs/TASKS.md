@@ -36,3 +36,5 @@ T-101 只建立 app/features/tickets/TicketsPanel.vue、app/features/replies/Rep
 | AC10 | 乾淨安裝、啟動並執行全檢 | 保留每項退出狀態和錯誤，失敗不得標完成 |
 
 全檢逐一執行 pnpm lint、pnpm typecheck、pnpm test、pnpm build。啟動以 pnpm dev 驗證。Phase 0 只檢查文件。各階段均需使用者確認後放行。Phase 4 後不自動開發商業版。
+
+[階段驗證紀錄](PHASE-VERIFICATION.md) 彙整各版本的測試結果與待驗項目。
