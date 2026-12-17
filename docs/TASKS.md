@@ -1,6 +1,6 @@
 # 分工、驗收與放行條件
 
-2026-12-17 · Phase 2 已取得執行許可。功能分支從 56cffc0 建立，整合分支保留桌面 main 6734bd9 的歷史。三個模組均由 Codex 分開執行，原定 Claude Code 角色由 Codex 代行。
+2026-12-17 · Phase 2 已確認（2583408），Phase 3 尚未啟動。功能分支從 56cffc0 建立，整合分支保留桌面 main 6734bd9 的歷史。三個模組均由 Codex 分開執行，原定 Claude Code 角色由 Codex 代行。
 
 ## 寫入權限
 
@@ -14,7 +14,7 @@
 | T-201 | A · Codex | feat/tickets | app/features/tickets/**、tests/tickets/**、docs/handoffs/tickets.md | T-101 核准及 SHA | F1，AC01–AC03、AC05、AC08，pnpm exec vitest run tests/tickets | 已整合 |
 | T-202 | B · Codex 代行 | feat/replies | app/features/replies/**、tests/replies/**、docs/handoffs/replies.md | T-101 核准及 SHA | F2，AC01、AC03、AC04、AC07，pnpm exec vitest run tests/replies | 已整合 |
 | T-203 | C · Codex | feat/review | app/features/review/**、tests/review/**、docs/handoffs/review.md | T-101 核准及 SHA | F3，AC01、AC03–AC06、AC08，pnpm exec vitest run tests/review | 已整合 |
-| T-204 | 主協調者 | integration/mvp | 共用及合併已審分支 | T-200、T-201、T-202、T-203 | 審差異，串接事件，AC01–AC08 及全檢 | 待確認 |
+| T-204 | 主協調者 | integration/mvp | 共用及合併已審分支 | T-200、T-201、T-202、T-203 | 審差異，串接事件，AC01–AC08 及全檢 | 已確認 |
 | T-301 | 主協調者兼 QA | qa/mvp | tests/integration/**、docs/QA.md、docs/SECURITY.md | T-204 核准 | AC01–AC10、全檢及安全證據 | 未開始 |
 | T-401 | 主協調者 | docs/interview | 文件組、README.md、docs/DEMO.md | T-301 核准 | 依實測核對提案、程式與 README、AI 與資安紀錄、3–5 分鐘示範稿 | 未開始 |
 
